@@ -1,0 +1,87 @@
+# German (DE-LU) Power Market Configuration
+market:
+  name: "Germany"
+  bidding_zone: "DE_LU"
+  entsoe_area_code: "10Y1001A1001A82H"
+  timezone: "Europe/Berlin"
+  currency: "EUR/MWh"
+
+# Data collection period
+data:
+  start_date: "2022-01-01"
+  end_date: "2024-12-31"
+  frequency: "hourly"
+
+  # Hold-out test period (never used in training)
+  test_start: "2024-10-01"
+  test_end: "2024-12-31"
+
+# Peak/Off-peak definitions (CET/CEST local time)
+blocks:
+  peak_hours: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]  # 08:00-20:00
+  peak_days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+
+# Weather data locations (representative points for Germany)
+weather:
+  wind_location:
+    latitude: 54.0
+    longitude: 10.0
+    label: "North Germany (wind farms)"
+  solar_location:
+    latitude: 48.5
+    longitude: 11.0
+    label: "South Germany (solar)"
+  temperature_location:
+    latitude: 51.0
+    longitude: 10.0
+    label: "Central Germany (demand proxy)"
+
+# Model configuration
+models:
+  walk_forward:
+    min_train_days: 180
+    test_window_days: 7
+    step_days: 7
+
+  lightgbm:
+    n_estimators: 1000
+    learning_rate: 0.05
+    max_depth: 8
+    min_child_samples: 50
+    subsample: 0.8
+    colsample_bytree: 0.8
+    early_stopping_rounds: 50
+
+  quantiles: [0.1, 0.5, 0.9]
+
+# Trading signal thresholds
+trading:
+  strong_buy_threshold: 1.5
+  buy_threshold: 0.5
+  sell_threshold: -0.5
+  strong_sell_threshold: -1.5
+
+  # Invalidation conditions
+  max_uncertainty_ratio: 2.0
+  model_degradation_sigma: 2.0
+  wind_revision_threshold_mw: 4000
+
+# Data quality thresholds
+quality:
+  max_missing_pct: 5.0
+  price_range_min: -500
+  price_range_max: 1000
+  load_min_mw: 20000
+  load_max_mw: 90000
+  wind_max_mw: 75000
+  solar_max_mw: 60000
+
+# LLM configuration
+llm:
+  provider: "groq"
+  model: "llama-3.3-70b-versatile"
+  max_tokens_qa: 1000
+  max_tokens_commentary: 300
+  temperature_qa: 0.2
+  temperature_commentary: 0.3
+  max_retries: 3
