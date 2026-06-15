@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Data Quality Report - DE Power Market</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 40px;
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        h1 {
+            color: #1a1a2e;
+            border-bottom: 3px solid #16213e;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #16213e;
+            margin-top: 30px;
+        }
+
+        .summary {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            padding: 20px 30px;
+            border-radius: 8px;
+            color: white;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .card-error { background: #e74c3c; }
+        .card-warning { background: #f39c12; }
+        .card-pass { background: #27ae60; }
+        .card h3 { margin: 0; font-size: 2.2em; }
+        .card p { margin: 5px 0 0; font-size: 1.1em; }
+
+        .info-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            color: #16213e;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 15px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: #16213e;
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 0.9em;
+        }
+
+        td {
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 0.9em;
+        }
+
+        tr:hover { background: #f5f5f5; }
+
+        .severity-error { color: #e74c3c; font-weight: bold; }
+        .severity-warning { color: #f39c12; font-weight: bold; }
+        .severity-info { color: #3498db; }
+
+        .status-pass { color: #27ae60; font-weight: bold; }
+        .status-fail { color: #e74c3c; font-weight: bold; }
+
+        .section { margin-top: 30px; }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .tag-hardcoded { background: #e8f4fd; color: #2980b9; }
+        .tag-llm { background: #fdf2e8; color: #e67e22; }
+    </style>
+</head>
+<body>
+    <h1>Data Quality Report - German (DE-LU) Power Market</h1>
+
+    <p>
+        <strong>Data period:</strong> 2022-01-01 to 2024-12-31 |
+        <strong>Total records:</strong> 26,281 hourly data points |
+        <strong>Source:</strong> ENTSO-E Transparency Platform + Open-Meteo
+    </p>
+
+    <div class="summary">
+        <div class="card card-error"><h3>1</h3><p>Errors</p></div>
+        <div class="card card-warning"><h3>0</h3><p>Warnings</p></div>
+        <div class="card card-pass"><h3>53</h3><p>Passed</p></div>
+    </div>
+
+    <div class="info-box">
+        <h3>QA Methodology</h3>
+        <p>Two-layer validation approach:</p>
+        <ol>
+            <li>
+                <strong>Hardcoded rules</strong> (domain knowledge): timezone/DST validation,
+                value ranges, temporal gaps, duplicates, statistical outliers, cross-field consistency
+            </li>
+            <li>
+                <strong>LLM-generated rules</strong> (AI-proposed): Llama 3.3 70B analyzed the data
+                schema and sample rows, then proposed domain-specific validation rules as structured
+                JSON. Our code executed these rules programmatically.
+            </li>
+        </ol>
+    </div>
+
+    <div class="section">
+        <h2>All Checks (54 total)</h2>
+        <table>
+            <tr>
+                <th>Field</th>
+                <th>Check</th>
+                <th>Source</th>
+                <th>Severity</th>
+                <th>Status</th>
+                <th>Details</th>
+            </tr>
+                        <tr>
+                <td><code>timestamp</code></td>
+                <td>dst_handling</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-error">ERROR</td>
+                <td class="status-fail">FAIL</td>
+                <td>DST check: 1089 normal days (24h), 3 spring-forward (23h), 3 fall-back (25h), 1 abnormal</td>
+            </tr>
+            <tr>
+                <td><code>price_eur_mwh</code></td>
+                <td>completeness</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>price_eur_mwh: 0.00% missing (0/26281 rows)</td>
+            </tr>
+            <tr>
+                <td><code>load_mw</code></td>
+                <td>completeness</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>load_mw: 0.00% missing (1/26281 rows)</td>
+            </tr>
+            <tr>
+                <td><code>wind_mw</code></td>
+                <td>completeness</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>wind_mw: 0.00% missing (1/26281 rows)</td>
+            </tr>
+            <tr>
+                <td><code>solar_mw</code></td>
+                <td>completeness</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>solar_mw: 0.00% missing (1/26281 rows)</td>
+            </tr>
+            <tr>
+                <td><code>wind_forecast_mw</code></td>
+                <td>completeness</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>wind_forecast_mw: 0.00% missing (1/26281 rows)</td>
+            </tr>
+            <tr>
+                <td><code>solar_forecast_mw</code></td>
+                <td>completeness</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>solar_forecast_mw: 0.00% missing (1/26281 rows)</td>
+            </tr>
+            <tr>
+                <td><code>wind_speed_100m_x</code></td>
+                <td>completeness</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>wind_speed_100m_x: 0.00% missing (1/26281 rows)</td>
+            </tr>
+            <tr>
+                <td><code>wind_direction_100m_x</code></td>
+                <td>completeness</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>wind_direction_100m_x: 0.00% missing (1/26281 rows)</td>
+            </tr>
+            <tr>
+                <td><code>solar_radiation_wm2_x</code></td>
+                <td>completeness</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>solar_radiation_wm2_x: 0.00% missing (1/26281 rows)</td>
+            </tr>
+            <tr>
+                <td><code>direct_normal_irradiance_wm2_x</code></td>
+                <td>completeness</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>direct_normal_irradiance_wm2_x: 0.00% missing (1/26281 rows)</td>
+            </tr>
+            <tr>
+                <td><code>temperature_2m_x</code></td>
+                <td>completeness</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>temperature_2m_x: 0.00% missing (1/26281 rows)</td>
+            </tr>
+            <tr>
+                <td><code>humidity_2m_x</code></td>
+                <td>completeness</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>humidity_2m_x: 0.00% missing (1/26281 rows)</td>
+            </tr>
+            <tr>
+                <td><code>wind_speed_100m_y</code></td>
+                <td>completeness</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>wind_speed_100m_y: 0.00% missing (1/26281 rows)</td>
+            </tr>
+            <tr>
+                <td><code>wind_direction_100m_y</code></td>
+                <td>completeness</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>wind_direction_100m_y: 0.00% missing (1/26281 rows)</td>
+            </tr>
+            <tr>
+                <td><code>solar_radiation_wm2_y</code></td>
+                <td>completeness</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>solar_radiation_wm2_y: 0.00% missing (1/26281 rows)</td>
+            </tr>
+            <tr>
+                <td><code>direct_normal_irradiance_wm2_y</code></td>
+                <td>completeness</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>direct_normal_irradiance_wm2_y: 0.00% missing (1/26281 rows)</td>
+            </tr>
+            <tr>
+                <td><code>temperature_2m_y</code></td>
+                <td>completeness</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>temperature_2m_y: 0.00% missing (1/26281 rows)</td>
+            </tr>
+            <tr>
+                <td><code>humidity_2m_y</code></td>
+                <td>completeness</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>humidity_2m_y: 0.00% missing (1/26281 rows)</td>
+            </tr>
+            <tr>
+                <td><code>timestamp</code></td>
+                <td>temporal_integrity</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>Found 0 temporal gaps (>1h). Coverage: 100.0%</td>
+            </tr>
+            <tr>
+                <td><code>price_eur_mwh</code></td>
+                <td>value_range</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>price_eur_mwh: 0 values outside [-500.0, 1000.0] (0 below, 0 above)</td>
+            </tr>
+            <tr>
+                <td><code>load_mw</code></td>
+                <td>value_range</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>load_mw: 0 values outside [20000.0, 90000.0] (0 below, 0 above)</td>
+            </tr>
+            <tr>
+                <td><code>wind_mw</code></td>
+                <td>value_range</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>wind_mw: 0 values outside [0, 75000.0] (0 below, 0 above)</td>
+            </tr>
+            <tr>
+                <td><code>solar_mw</code></td>
+                <td>value_range</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>solar_mw: 0 values outside [0, 60000.0] (0 below, 0 above)</td>
+            </tr>
+            <tr>
+                <td><code>timestamp</code></td>
+                <td>duplicates</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>Found 0 duplicate timestamps</td>
+            </tr>
+            <tr>
+                <td><code>price_eur_mwh</code></td>
+                <td>statistical_outlier</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>price_eur_mwh: 172 values beyond 4-sigma (0.654%)</td>
+            </tr>
+            <tr>
+                <td><code>load_mw</code></td>
+                <td>statistical_outlier</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>load_mw: 0 values beyond 4-sigma (0.000%)</td>
+            </tr>
+            <tr>
+                <td><code>wind_mw</code></td>
+                <td>statistical_outlier</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>wind_mw: 0 values beyond 4-sigma (0.000%)</td>
+            </tr>
+            <tr>
+                <td><code>solar_mw</code></td>
+                <td>statistical_outlier</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>solar_mw: 0 values beyond 4-sigma (0.000%)</td>
+            </tr>
+            <tr>
+                <td><code>wind_forecast_mw</code></td>
+                <td>statistical_outlier</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>wind_forecast_mw: 0 values beyond 4-sigma (0.000%)</td>
+            </tr>
+            <tr>
+                <td><code>solar_forecast_mw</code></td>
+                <td>statistical_outlier</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>solar_forecast_mw: 5 values beyond 4-sigma (0.019%)</td>
+            </tr>
+            <tr>
+                <td><code>wind_speed_100m_x</code></td>
+                <td>statistical_outlier</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>wind_speed_100m_x: 13 values beyond 4-sigma (0.049%)</td>
+            </tr>
+            <tr>
+                <td><code>wind_direction_100m_x</code></td>
+                <td>statistical_outlier</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>wind_direction_100m_x: 0 values beyond 4-sigma (0.000%)</td>
+            </tr>
+            <tr>
+                <td><code>solar_radiation_wm2_x</code></td>
+                <td>statistical_outlier</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>solar_radiation_wm2_x: 0 values beyond 4-sigma (0.000%)</td>
+            </tr>
+            <tr>
+                <td><code>direct_normal_irradiance_wm2_x</code></td>
+                <td>statistical_outlier</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>direct_normal_irradiance_wm2_x: 0 values beyond 4-sigma (0.000%)</td>
+            </tr>
+            <tr>
+                <td><code>temperature_2m_x</code></td>
+                <td>statistical_outlier</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>temperature_2m_x: 0 values beyond 4-sigma (0.000%)</td>
+            </tr>
+            <tr>
+                <td><code>humidity_2m_x</code></td>
+                <td>statistical_outlier</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>humidity_2m_x: 0 values beyond 4-sigma (0.000%)</td>
+            </tr>
+            <tr>
+                <td><code>wind_speed_100m_y</code></td>
+                <td>statistical_outlier</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>wind_speed_100m_y: 13 values beyond 4-sigma (0.049%)</td>
+            </tr>
+            <tr>
+                <td><code>wind_direction_100m_y</code></td>
+                <td>statistical_outlier</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>wind_direction_100m_y: 0 values beyond 4-sigma (0.000%)</td>
+            </tr>
+            <tr>
+                <td><code>solar_radiation_wm2_y</code></td>
+                <td>statistical_outlier</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>solar_radiation_wm2_y: 0 values beyond 4-sigma (0.000%)</td>
+            </tr>
+            <tr>
+                <td><code>direct_normal_irradiance_wm2_y</code></td>
+                <td>statistical_outlier</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>direct_normal_irradiance_wm2_y: 0 values beyond 4-sigma (0.000%)</td>
+            </tr>
+            <tr>
+                <td><code>temperature_2m_y</code></td>
+                <td>statistical_outlier</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>temperature_2m_y: 0 values beyond 4-sigma (0.000%)</td>
+            </tr>
+            <tr>
+                <td><code>humidity_2m_y</code></td>
+                <td>statistical_outlier</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>humidity_2m_y: 0 values beyond 4-sigma (0.000%)</td>
+            </tr>
+            <tr>
+                <td><code>residual_load</code></td>
+                <td>consistency</td>
+                <td><span class="tag tag-hardcoded">Rule</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>Negative residual load in 115 hours (0.4%) — indicates renewable surplus</td>
+            </tr>
+            <tr>
+                <td><code>load_mw</code></td>
+                <td>llm_min_value</td>
+                <td><span class="tag tag-llm">LLM</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>LLM rule [min_value] on load_mw: 0 violations</td>
+            </tr>
+            <tr>
+                <td><code>price_eur_mwh</code></td>
+                <td>llm_no_nulls</td>
+                <td><span class="tag tag-llm">LLM</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>LLM rule [no_nulls] on price_eur_mwh: 0 violations</td>
+            </tr>
+            <tr>
+                <td><code>wind_mw</code></td>
+                <td>llm_max_value</td>
+                <td><span class="tag tag-llm">LLM</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>LLM rule [max_value] on wind_mw: 0 violations</td>
+            </tr>
+            <tr>
+                <td><code>solar_mw</code></td>
+                <td>llm_max_value</td>
+                <td><span class="tag tag-llm">LLM</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>LLM rule [max_value] on solar_mw: 0 violations</td>
+            </tr>
+            <tr>
+                <td><code>wind_forecast_mw</code></td>
+                <td>llm_max_value</td>
+                <td><span class="tag tag-llm">LLM</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>LLM rule [max_value] on wind_forecast_mw: 0 violations</td>
+            </tr>
+            <tr>
+                <td><code>solar_forecast_mw</code></td>
+                <td>llm_max_value</td>
+                <td><span class="tag tag-llm">LLM</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>LLM rule [max_value] on solar_forecast_mw: 0 violations</td>
+            </tr>
+            <tr>
+                <td><code>load_mw</code></td>
+                <td>llm_no_zeros</td>
+                <td><span class="tag tag-llm">LLM</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>LLM rule [no_zeros] on load_mw: 0 violations</td>
+            </tr>
+            <tr>
+                <td><code>price_eur_mwh</code></td>
+                <td>llm_range</td>
+                <td><span class="tag tag-llm">LLM</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>LLM rule [range] on price_eur_mwh: 0 violations</td>
+            </tr>
+            <tr>
+                <td><code>wind_speed_100m_x</code></td>
+                <td>llm_range</td>
+                <td><span class="tag tag-llm">LLM</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>LLM rule [range] on wind_speed_100m_x: 0 violations</td>
+            </tr>
+            <tr>
+                <td><code>solar_radiation_wm2_x</code></td>
+                <td>llm_range</td>
+                <td><span class="tag tag-llm">LLM</span></td>
+                <td class="severity-info">INFO</td>
+                <td class="status-pass">PASS</td>
+                <td>LLM rule [range] on solar_radiation_wm2_x: 0 violations</td>
+            </tr>
+
+        </table>
+    </div>
+</body>
+</html>

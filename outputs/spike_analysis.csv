@@ -1,0 +1,4 @@
+label,count,pct_of_total,mae,rmse,mean_actual,mean_predicted,under_prediction_bias
+positive,87,3.99,118.17,156.02,344.25,272.13,72.13
+negative,0,,,,,,
+normal,2096,96.01,16.4,27.01,93.18,101.71,-8.54

@@ -1,0 +1,21 @@
+[
+  {
+    "timestamp": "2026-06-13T18:39:17.768474+00:00",
+    "component": "prediction_explanation",
+    "model": "llama-3.3-70b-versatile",
+    "input": {
+      "system_prompt": "You are a quantitative analyst at a power trading desk.\nYour job is to explain model predictions to traders in plain English.\n\nRules:\n1. Be concise - 3-4 sentences max.\n2. Lead with the main driver (largest SHAP contribution).\n3. Mention the regime (normal/stress/negative) and what it means for confidence.\n4. Use trading language: \"driven by\", \"supported by\", \"pressured by\", \"flags risk of\".\n5. End with one actionable insight.\n",
+      "user_prompt": "Explain this electricity price prediction to a trader.\n\n## Prediction\n- Predicted price: 90.4 EUR/MWh\n- Actual price: 110.0 EUR/MWh\n- Base value (average): 146.6 EUR/MWh\n- Regime: normal\n\n## Top SHAP Drivers (what moved the prediction away from average):\n- price_roll_24h_mean: -36.4 EUR (feature value: 85.8) -> decreases price\n- residual_load_mw: +13.5 EUR (feature value: 36327.7) -> increases price\n- wind_forecast_mw: -12.8 EUR (feature value: 32027.0) -> decreases price\n- wind_forecast_penetration: -9.8 EUR (feature value: 0.5) -> decreases price\n- price_lag_24h: -6.6 EUR (feature value: 122.0) -> decreases price\n\n## Context\n- Hour: 17:00 (local time)\n- Day: Monday\n- Residual load: 36328 MW\n- Wind generation: 25700 MW\n\nWrite a brief trader-readable explanation (3-4 sentences).\n",
+      "max_tokens": 200,
+      "temperature": 0.3
+    },
+    "output": "The predicted electricity price of 90.4 EUR/MWh is driven by a low 24-hour rolling mean price of 85.8 EUR/MWh, which decreases the price. This prediction is supported by a normal regime, indicating moderate confidence in the forecast. However, the actual price of 110.0 EUR/MWh flags risk of underestimation, potentially due to unforeseen demand or supply disruptions. To adjust, consider buying to hedge against potential price increases, as the model may be underestimating the impact of residual load and other factors.",
+    "error": null,
+    "latency_ms": 860.6,
+    "usage": {
+      "prompt_tokens": 389,
+      "completion_tokens": 113,
+      "total_tokens": 502
+    }
+  }
+]

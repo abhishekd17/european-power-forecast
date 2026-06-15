@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8">
+<title>Daily Trading Brief - 2024-12-30</title>
+<style>
+body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 40px; background: #0d1117; color: #e6edf3; }
+.container { max-width: 900px; margin: 0 auto; }
+.header { background: linear-gradient(135deg, #1a1a2e, #16213e); padding: 30px; border-radius: 12px; margin-bottom: 25px; }
+.header h1 { margin: 0; color: #58a6ff; font-size: 1.4em; }
+.header .date { color: #8b949e; font-size: 1.1em; margin-top: 5px; }
+.header .regime { display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 0.85em; font-weight: bold; margin-top: 10px;
+    background: #1a4d1a;
+    color: #4ade80; }
+.card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+.card h2 { margin-top: 0; color: #58a6ff; font-size: 1.1em; border-bottom: 1px solid #30363d; padding-bottom: 10px; }
+.signal-box { text-align: center; padding: 25px; border-radius: 8px; background: #0d1117; border: 2px solid #27ae60; }
+.signal-action { font-size: 2em; font-weight: bold; color: #27ae60; }
+.signal-detail { color: #8b949e; margin-top: 8px; }
+.metric { display: inline-block; background: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 12px 18px; margin: 5px; text-align: center; }
+.metric .value { font-size: 1.4em; font-weight: bold; color: #e6edf3; }
+.metric .label { font-size: 0.8em; color: #8b949e; margin-top: 4px; }
+.commentary { background: #0d1117; border-left: 3px solid #58a6ff; padding: 15px 20px; margin: 15px 0; font-style: italic; color: #c9d1d9; line-height: 1.6; }
+.health-indicator { display: inline-block; padding: 4px 10px; border-radius: 4px; font-weight: bold; font-size: 0.85em; background: #27ae6020; color: #27ae60; }
+.risk-item { padding: 8px 0; border-bottom: 1px solid #21262d; color: #c9d1d9; }
+.risk-item:last-child { border-bottom: none; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+th { text-align: left; padding: 8px 12px; background: #0d1117; color: #8b949e; font-size: 0.85em; }
+td { padding: 8px 12px; border-bottom: 1px solid #21262d; color: #c9d1d9; }
+.ai-badge { display: inline-block; background: #1f1a3d; color: #a78bfa; padding: 2px 8px; border-radius: 3px; font-size: 0.75em; font-weight: bold; margin-left: 8px; }
+</style></head>
+<body>
+<div class="container">
+
+<div class="header">
+    <h1>DAILY POWER TRADING BRIEF - Germany (DE-LU)</h1>
+    <div class="date">2024-12-30 | Generated: 18:39 UTC | Market: Day-Ahead</div>
+    <div class="regime">REGIME: NORMAL</div>
+</div>
+
+<div class="card">
+    <h2>TRADING SIGNAL</h2>
+    <div class="signal-box">
+        <div class="signal-action">BUY</div>
+        <div class="signal-detail">Week-Ahead Peak W52 2024</div>
+        <div style="margin-top: 15px;">
+            <div class="metric"><div class="value">94.4</div><div class="label">Fair Value (EUR/MWh)</div></div>
+            <div class="metric"><div class="value">85.2</div><div class="label">Market Price (EUR/MWh)</div></div>
+            <div class="metric"><div class="value">+9.2</div><div class="label">Edge (EUR/MWh)</div></div>
+        </div>
+    </div>
+    <div style="margin-top: 15px;">
+        <strong style="color: #8b949e;">Key Drivers:</strong>
+        <p style="color: #c9d1d9;">Low residual load: 19283 MW (renewables dominant)</p>
+        <strong style="color: #8b949e;">Invalidation:</strong>
+        <p style="color: #f87171; font-size: 0.9em;">Wind forecast revision > 4 GW would flip signal; Signal invalid if forecast uncertainty exceeds 18.4 EUR/MWh; Invalidate if model MAE exceeds 2-sigma of historical MAE for 3+ consecutive days</p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>MARKET SUMMARY <span class="ai-badge">AI Generated</span></h2>
+    <div class="commentary">The German day-ahead market settled at 78.4 EUR/MWh, driven by a significant increase in wind generation, which rose by 65.1% to 24.9 GW compared to the 7-day average. This surge in renewable output weighted on prices, resulting in a 24.8% decrease from the previous day. The price drop was also supported by a stable temperature at 15.0°C, which did not deviate from the seasonal norm. Looking ahead, the current signal is BUY with medium confidence, with a key risk being a potential decrease in wind generation, which could lead to price volatility.</div>
+    <div style="margin-top: 15px;">
+        <div class="metric"><div class="value">78.4</div><div class="label">DA Average (EUR/MWh)</div></div>
+        <div class="metric"><div class="value">80.9</div><div class="label">Our Forecast (P50)</div></div>
+        <div class="metric"><div class="value">+2.5</div><div class="label">Forecast Error</div></div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>FORECAST CONFIDENCE BANDS</h2>
+    <table>
+        <tr><th>Metric</th><th>P10 (Low)</th><th>P50 (Central)</th><th>P90 (High)</th></tr>
+        <tr><td>Day Average</td><td>73.9 EUR</td><td>80.9 EUR</td><td>84.8 EUR</td></tr>
+    </table>
+    <p style="color: #8b949e; font-size: 0.85em;">Note: Calibration analysis shows bands cover 58% vs target 80% - interpret as minimum bounds.</p>
+</div>
+
+<div class='card'><h2>PREDICTION EXPLANATION <span class=ai-badge>AI Generated</span></h2><div class=commentary>The predicted electricity price of 90.4 EUR/MWh is driven by a low 24-hour rolling mean price of 85.8 EUR/MWh, which decreases the price. This prediction is supported by a normal regime, indicating moderate confidence in the forecast. However, the actual price of 110.0 EUR/MWh flags risk of underestimation, potentially due to unforeseen demand or supply disruptions. To adjust, consider buying to hedge against potential price increases, as the model may be underestimating the impact of residual load and other factors.</div></div>
+
+<div class='card'><h2>ERROR POST-MORTEM <span class=ai-badge>AI Generated</span></h2><div class=commentary>The large error in the price forecast model was primarily due to the significant discrepancy between the forecasted and actual wind generation, with a difference of 4887 MW. This underestimation of wind generation likely led to an under-prediction of available power, resulting in a higher actual price than forecasted. A signal that would have warned the trader of this potential error is a large difference between the day-ahead wind forecast and real-time wind generation data. The model relied on the day-ahead wind forecast of 28471 MW, which was overly optimistic, and a more accurate real-time wind generation reading would have indicated a potential shortage of power and a subsequent price increase.</div></div>
+
+<div class="card">
+    <h2>MODEL HEALTH</h2>
+    <div style="margin-bottom: 15px;">
+        Status: <span class="health-indicator">HEALTHY</span>
+    </div>
+    <table>
+        <tr><th>Metric</th><th>Recent (7d)</th><th>Historical Avg</th><th>Ratio</th></tr>
+        <tr><td>MAE</td><td>16.4 EUR/MWh</td><td>20.5 EUR/MWh</td><td>0.80x</td></tr>
+    </table>
+    <p style="color: #8b949e; font-size: 0.85em;">
+        Model performing within normal range.
+    </p>
+</div>
+
+<div class="card">
+    <h2>RISK WATCH</h2>
+    <div class="risk-item">Wind forecast revision: Monitor 10:00 update - revision > 4 GW invalidates signal</div>
+    <div class="risk-item">Regime shift: Current regime is <strong>normal</strong> - model MAE varies significantly by regime</div>
+    <div class="risk-item">Calibration caveat: P10/P90 bands are narrower than stated (58% empirical vs 80% nominal)</div>
+</div>
+
+<div style="text-align: center; color: #484f58; font-size: 0.8em; margin-top: 30px; padding-top: 20px; border-top: 1px solid #21262d;">
+    Generated by European Power Fair Value Pipeline | Model: Stacking Ensemble (MAE: 14.2 EUR/MWh) | AI: Llama 3.3 70B via Groq
+</div>
+
+</div>
+</body></html>

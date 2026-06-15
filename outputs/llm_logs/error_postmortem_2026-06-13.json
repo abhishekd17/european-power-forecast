@@ -1,0 +1,21 @@
+[
+  {
+    "timestamp": "2026-06-13T18:39:18.630594+00:00",
+    "component": "error_postmortem",
+    "model": "llama-3.3-70b-versatile",
+    "input": {
+      "system_prompt": "You are a model risk analyst at a power trading desk.\nWhen the forecasting model makes a large error, you explain WHY it was wrong.\n\nRules:\n1. Be factual - only reference the data provided.\n2. Identify the most likely root cause from the metrics.\n3. Suggest what signal/indicator would have warned the trader.\n4. Keep it to 3-5 sentences.\n5. Don't blame the model generically - be specific about what went wrong.\n",
+      "user_prompt": "The price forecast model had a large error. Explain why.\n\n## Error Details\n- Date/Hour: 2024-12-30 03:00:00+00:00\n- Predicted: 46.0 EUR/MWh\n- Actual: 66.9 EUR/MWh\n- Error: +20.9 EUR/MWh (under-predicted (actual was higher))\n- Regime: normal\n\n## What the model saw (features at prediction time):\n- Residual load: 20615 MW\n- Wind generation: 23585 MW\n- Wind forecast (DA): 28471 MW\n- Solar generation: 6 MW\n- Temperature: 15.0 C\n- Previous day price (same hour): 97.7 EUR/MWh\n- 7-day average price: 104.4 EUR/MWh\n\n## Key Discrepancy\n- Wind forecast vs actual: 28471 MW forecast vs 23585 MW actual (-4887 MW)\n\nExplain the root cause of this forecast error in 3-5 sentences.\n",
+      "max_tokens": 250,
+      "temperature": 0.3
+    },
+    "output": "The large error in the price forecast model was primarily due to the significant discrepancy between the forecasted and actual wind generation, with a difference of 4887 MW. This underestimation of wind generation likely led to an under-prediction of available power, resulting in a higher actual price than forecasted. A signal that would have warned the trader of this potential error is a large difference between the day-ahead wind forecast and real-time wind generation data. The model relied on the day-ahead wind forecast of 28471 MW, which was overly optimistic, and a more accurate real-time wind generation reading would have indicated a potential shortage of power and a subsequent price increase.",
+    "error": null,
+    "latency_ms": 1715.8,
+    "usage": {
+      "prompt_tokens": 352,
+      "completion_tokens": 135,
+      "total_tokens": 487
+    }
+  }
+]

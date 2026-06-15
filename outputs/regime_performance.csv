@@ -1,0 +1,4 @@
+regime,n_hours,pct_of_data,mae,rmse,bias,directional_accuracy_pct,mean_actual_price
+normal,1549,71.0,12.48,16.01,3.75,82.6,95.3
+stress,542,24.8,44.95,77.2,9.85,78.0,143.2
+negative,92,4.2,10.5,14.43,5.18,69.2,0.2
